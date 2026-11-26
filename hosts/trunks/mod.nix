@@ -25,6 +25,7 @@
         lazygit
         codex
         antigravity
+        claude
         television
         bat
         btop
