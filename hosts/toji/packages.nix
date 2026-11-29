@@ -4,7 +4,6 @@
     chromium
     pavucontrol
     obs-studio
-    opencode
     signal-desktop
   ];
 }

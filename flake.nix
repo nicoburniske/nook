@@ -56,6 +56,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:noctalia-dev/noctalia-greeter/v1.5.0";
     };
+    opencode = {
+      flake = false;
+      url = "github:anomalyco/opencode/v2.4.2";
+    };
     scd = {
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:nicoburniske/steam-controller-daemon/master";

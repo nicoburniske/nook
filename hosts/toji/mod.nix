@@ -17,6 +17,7 @@
         helix
         claude
         codex
+        opencode
         antigravity
         fzf
         oh-my-posh
