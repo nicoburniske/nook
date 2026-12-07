@@ -42,10 +42,12 @@ let
         map ctrl+minus change_font_size all -2.0
         map ctrl+shift+, load_config_file
 
+                                        
         map ctrl+1 kitten workspace.py 1
         map ctrl+2 kitten workspace.py 2
         map ctrl+3 kitten workspace.py 3
         map ctrl+4 kitten workspace.py 4
+        map ctrl+5 kitten workspace.py 5
 
         map --new-mode unlocked ctrl+space
 
@@ -148,6 +150,45 @@ let
     ];
   };
 in {
+  # floating windows are only on master, so build it until the next release
+  commonModules.kitty.nixpkgs.overlays = [
+    (final: prev: {
+      kitty =
+        if !prev.stdenv.hostPlatform.isLinux
+        then prev.kitty
+        else
+          prev.kitty.overrideAttrs (old: rec {
+            version = "1.0.0-master";
+            src = final.fetchFromGitHub {
+              owner = "kovidgoyal";
+              repo = "kitty";
+              rev = "b302dcb5b221565167d441d450d8458360f0e177";
+              hash = "sha256-MN0/YCkNcXlDZCzX7C7F+D2f78/i8i5YIJW62J746wU=";
+            };
+            goModules =
+              (final.buildGo127Module {
+                pname = "kitty-go-modules";
+                inherit src version;
+                vendorHash = "sha256-anZGKFDiJJId97esm0p58Evy09jOe+Y6Y2PIjnvGMRs=";
+              }).goModules;
+            nativeBuildInputs = map (p:
+              if (p.pname or "") == "go"
+              then final.go_1_27
+              else p)
+            old.nativeBuildInputs;
+            buildInputs = old.buildInputs ++ [final.fribidi];
+            env = (old.env or {}) // {NIX_LDFLAGS = "-L${final.shader-slang.out}/lib";};
+            # master dlopens this by bare name, which nix cannot resolve
+            postPatch =
+              (old.postPatch or "")
+              + ''
+                substituteInPlace gpu/opengl/egl.c --replace-fail "libwayland-egl.so.1" "${final.wayland}/lib/libwayland-egl.so.1"
+              '';
+            doCheck = false;
+            doInstallCheck = false;
+          });
+    })
+  ];
   homeModules.kitty = kitty;
   nixosModules.kitty = niriRulesModule;
 }

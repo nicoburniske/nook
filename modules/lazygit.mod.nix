@@ -2,14 +2,19 @@
   homeModules.lazygit = {pkgs, ...}: let
     yamlFormat = pkgs.formats.yaml {};
 
-    openInHelix = args: "kitten @ kitten --match id:\"$KITTY_WINDOW_ID\" workspace.py open ${args}";
+    hide = "kitten @ set-float-spec --match id:$KITTY_WINDOW_ID hidden=yes";
+
+    # hiding the float returns focus to the window below it, which is helix
+    openInHelix = format: args: let
+      match = "--match state:focused";
+    in ''${hide} && kitten @ send-key ${match} escape && printf ':open ${format}\r' ${args} | kitten @ send-text ${match} --stdin'';
 
     mkSettings = theme: let
       colors = theme.colors.withHashtag;
     in {
       os = {
-        edit = openInHelix "{{filename}}";
-        editAtLine = openInHelix "{{filename}} {{line}}";
+        edit = openInHelix "%s" "{{filename}}";
+        editAtLine = openInHelix "%s:%s" "{{filename}} {{line}}";
       };
 
       git = {
@@ -21,6 +26,14 @@
         ];
         overrideGpg = true;
       };
+
+      customCommands = [
+        {
+          key = "<c-g>";
+          context = "global";
+          command = hide;
+        }
+      ];
 
       notARepository = "skip";
       promptToReturnFromSubprocess = false;

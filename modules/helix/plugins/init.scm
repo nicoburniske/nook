@@ -7,16 +7,15 @@
 
 (keymap (global)
         (normal (C-f create-file-tree)
+                (C-g lazygit-open)
                 (space
-                 (g
-                  (s lazygit-stash)
-                  (b lazygit-blame-current-file))
                  (l
                   (a copy-absolute-location)
                   (r copy-location)
                   (s copy-location-snippet)
                   (u copy-location-url))))
         (select
+         (C-g lazygit-open)
          (space
           (l
            (a copy-absolute-location)
