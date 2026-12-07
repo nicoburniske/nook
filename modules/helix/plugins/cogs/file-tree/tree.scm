@@ -79,7 +79,9 @@
     (tree-search-jump! state -1)
     event-result/consume]
 
-   [(and (char? char) (equal? char #\q)) event-result/close]
+   [(or (and (char? char) (equal? char #\q))
+        (and (equal? modifier key-modifier-ctrl) (equal? char #\f)))
+    event-result/close]
 
    [(key-event-down? event)
     (tree-move-cursor! state 1)
