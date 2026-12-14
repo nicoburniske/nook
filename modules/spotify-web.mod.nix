@@ -1,6 +1,5 @@
-{config, ...}: {
+{
   nixosModules.spotify-web = {
-    imports = [config.flake.nixosModules.chromium];
     compositor.niri.themedConfig = [
       (theme: {
         window-rule = {
@@ -17,7 +16,7 @@
     pkgs,
     ...
   }: {
-    packages = pkgs.writeChromiumApp {
+    packages = pkgs.writeHeliumApp {
       name = "spotify-web";
       url = "https://open.spotify.com";
       desktopName = "Spotify";

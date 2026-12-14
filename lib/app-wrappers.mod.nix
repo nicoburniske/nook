@@ -2,7 +2,7 @@
   commonModules.lib = {
     nixpkgs.overlays = [
       (final: prev: {
-        writeChromiumApp = {
+        writeHeliumApp = {
           name,
           url,
           desktopName,
@@ -12,7 +12,7 @@
         }: let
           app = prev.runCommand name {nativeBuildInputs = [final.makeBinaryWrapper];} ''
             mkdir -p $out/bin
-            makeBinaryWrapper ${final.chromium}/bin/chromium $out/bin/${name} \
+            makeBinaryWrapper ${final.helium}/bin/helium $out/bin/${name} \
               --add-flags "--user-data-dir=${userDataDir}" \
               --add-flags "--app=${url}"
           '';

@@ -1,8 +1,4 @@
-{config, ...}: {
-  nixosModules.roam-web = {
-    imports = [config.flake.nixosModules.chromium];
-  };
-
+{
   homeModules.roam-web = {
     config,
     pkgs,
@@ -13,7 +9,7 @@
       hash = "sha256-OKuc2QgcgG7grvI4xsVrKW6+t4NG5ma1kXTAIQtdR9Q=";
     };
   in {
-    packages = pkgs.writeChromiumApp {
+    packages = pkgs.writeHeliumApp {
       name = "roam-web";
       url = "https://ro.am/r/#";
       desktopName = "Roam";
