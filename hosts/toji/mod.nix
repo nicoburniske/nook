@@ -64,6 +64,7 @@
         qbittorrent
         manga-downloader
         jai
+        comically
       ]);
     _module.args.host = host;
     nook = {
