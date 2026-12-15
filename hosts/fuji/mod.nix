@@ -31,6 +31,7 @@
         bat
         btop
         comically
+        manga-downloader
         git
         cargo
         yazi

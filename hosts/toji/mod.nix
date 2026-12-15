@@ -62,6 +62,7 @@
         kanto-ora
         mullvad
         qbittorrent
+        manga-downloader
         jai
       ]);
     _module.args.host = host;
