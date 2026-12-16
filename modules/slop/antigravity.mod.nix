@@ -1,6 +1,34 @@
 {
   commonModules.antigravity = {pkgs, ...}: {
-    nixpkgs.allowedUnfreePackages = [pkgs.antigravity-cli];
+    nixpkgs = {
+      allowedUnfreePackages = [pkgs.antigravity-cli];
+      overlays = [
+        (_: prev: let
+          version = "1.5.32";
+          wholeVersion = "${version}-6473668667244544";
+          sources = {
+            x86_64-linux = {
+              url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/${wholeVersion}/linux-x64/cli_linux_x64.tar.gz";
+              hash = "sha512-9q2acert9EMn6ZIzNrWZdWbSxCqWCHG33JALOP1qgIezf10qadFV74hSksdt5lXNcNDEwpyeD1WSu39olRJVRQ==";
+            };
+            aarch64-linux = {
+              url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/${wholeVersion}/linux-arm/cli_linux_arm64.tar.gz";
+              hash = "sha512-twyI/MQoUXCAorOXi1F6hby97WzpDXL+t7N37jVhU2/LWKGOSiUMyFPKLuBqM4pZJUHJQK5RyQW/a+7EEjLuFg==";
+            };
+            aarch64-darwin = {
+              url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/${wholeVersion}/darwin-arm/cli_mac_arm64.tar.gz";
+              hash = "sha512-3rN3143zEMKgPfqTCSvFbyDbQVKhTZ7an4FhUzSigI84aeJ7TdxjmF3KvCPogWn1tKc9uaom+bk6OjBp3KCexg==";
+            };
+          };
+        in {
+          antigravity-cli = prev.antigravity-cli.overrideAttrs {
+            inherit version;
+            src = prev.fetchurl (sources.${prev.stdenv.hostPlatform.system}
+              or (throw "Unsupported system: ${prev.stdenv.hostPlatform.system}"));
+          };
+        })
+      ];
+    };
   };
 
   homeModules.antigravity = {
