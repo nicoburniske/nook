@@ -32,7 +32,7 @@
     };
     hex = {
       inputs.nixpkgs.follows = "nixpkgs";
-      url = "github:anomalyco/hex/v3.4.0";
+      url = "github:anomalyco/hex/v3.8.1";
     };
     niri = {
       inputs.nixpkgs.follows = "nixpkgs";
