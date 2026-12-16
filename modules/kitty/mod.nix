@@ -42,7 +42,7 @@ let
         map ctrl+minus change_font_size all -2.0
         map ctrl+shift+, load_config_file
 
-                                        
+                                  
         map ctrl+1 kitten workspace.py 1
         map ctrl+2 kitten workspace.py 2
         map ctrl+3 kitten workspace.py 3

@@ -330,7 +330,9 @@ def hdr-options [category: string, selected: string] {
         "1000"
       ]
     }
-    "sdr-brightness" => { ["0.9" "1" "1.1" "1.2" "1.3"] }
+    "sdr-brightness" => {
+      ["0.9" "1" "1.1" "1.2" "1.3"]
+    }
     "sdr-saturation" => {
       [
         "1"

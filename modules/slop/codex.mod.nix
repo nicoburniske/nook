@@ -31,30 +31,30 @@
         )
         ++ [
           ''model_provider="openai-http"''
-        "model_providers.openai-http=${toInlineTOML {
-          name = "OpenAI HTTP";
-          wire_api = "responses";
-          requires_openai_auth = true;
-          supports_websockets = false;
-          stream_idle_timeout_ms = 30000;
-          stream_max_retries = 2;
-        }}"
-        ''default_permissions="nix"''
-        ''permissions.nix.extends=":workspace"''
-        "permissions.nix.filesystem=${toInlineTOML {
-          ":workspace_roots" = inlineTable {".git" = "write";};
-          "/etc/profiles" = "read";
-          "/nix/store" = "read";
-          "/nix/var/nix/daemon-socket" = "read";
-          "~/.cache/nix" = "write";
-          "~/.local/share/cargo" = "write";
-        }}"
-        ''permissions.nix.network.enabled=true''
-        "permissions.nix.network.domains=${toInlineTOML {"*" = "allow";}}"
-        "permissions.nix.network.unix_sockets=${toInlineTOML {
-          "/nix/var/nix/daemon-socket/socket" = "allow";
-          "/run/user/1000/gcr/ssh" = "allow";
-        }}"
+          "model_providers.openai-http=${toInlineTOML {
+            name = "OpenAI HTTP";
+            wire_api = "responses";
+            requires_openai_auth = true;
+            supports_websockets = false;
+            stream_idle_timeout_ms = 30000;
+            stream_max_retries = 2;
+          }}"
+          ''default_permissions="nix"''
+          ''permissions.nix.extends=":workspace"''
+          "permissions.nix.filesystem=${toInlineTOML {
+            ":workspace_roots" = inlineTable {".git" = "write";};
+            "/etc/profiles" = "read";
+            "/nix/store" = "read";
+            "/nix/var/nix/daemon-socket" = "read";
+            "~/.cache/nix" = "write";
+            "~/.local/share/cargo" = "write";
+          }}"
+          ''permissions.nix.network.enabled=true''
+          "permissions.nix.network.domains=${toInlineTOML {"*" = "allow";}}"
+          "permissions.nix.network.unix_sockets=${toInlineTOML {
+            "/nix/var/nix/daemon-socket/socket" = "allow";
+            "/run/user/1000/gcr/ssh" = "allow";
+          }}"
         ]
       )
       |> map (value: lib.escapeShellArgs ["--config" value])

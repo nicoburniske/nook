@@ -54,25 +54,25 @@
 
 (struct FileTreeState
         (root
-         entries
-         directories
-         cursor
-         window-start
-         max-length
-         center-next-render
-         show-all
-         delete-confirm-path
-         selected-paths
-         transfer-paths
-         transfer-kind
-         search-visible
-         search-focused
-         search-query
-         search-cursor
-         search-matches
-         search-active-index
-         sort-key
-         sort-pending))
+            entries
+          directories
+          cursor
+          window-start
+          max-length
+          center-next-render
+          show-all
+          delete-confirm-path
+          selected-paths
+          transfer-paths
+          transfer-kind
+          search-visible
+          search-focused
+          search-query
+          search-cursor
+          search-matches
+          search-active-index
+          sort-key
+          sort-pending))
 
 (struct TreeEntry
         (path

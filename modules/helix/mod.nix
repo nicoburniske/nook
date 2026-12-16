@@ -64,10 +64,10 @@
             hx --grammar fetch
             hx --grammar build ...$argv
             ${lib.optionalString pkgs.stdenv.isLinux ''
-              glob '${config.path.config}/helix/runtime/grammars/*.so'
-              | each {|grammar| ^${pkgs.patchelf}/bin/patchelf --set-rpath '${grammarLibrary}/lib' $grammar }
-              | ignore
-            ''}
+            glob '${config.path.config}/helix/runtime/grammars/*.so'
+            | each {|grammar| ^${pkgs.patchelf}/bin/patchelf --set-rpath '${grammarLibrary}/lib' $grammar }
+            | ignore
+          ''}
           }
         '';
       };

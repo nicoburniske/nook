@@ -222,30 +222,30 @@
   (if (null? entries)
       (frame-set-string! frame content-x content-start-y "(empty)" row-style)
       (let loop ([rest visible-entries] [index 0])
-       (unless (null? rest)
-         (define entry (car rest))
-         (define row (+ content-start-y index))
-         (define cursor? (= index cursor-index))
-         (define marked? (member (TreeEntry-path entry) (unbox (FileTreeState-selected-paths state))))
-         (define match? (tree-search-match-path? state (TreeEntry-path entry)))
-         (define transfer-kind
-           (if (member (TreeEntry-path entry) (unbox (FileTreeState-transfer-paths state)))
-               (unbox (FileTreeState-transfer-kind state))
-               #f))
-         (define row-style-base (if marked? selected-style row-style))
-         (define row-style*
-           (let ([base
-                  (cond
-                   [(and match? (not (or cursor? marked?))) match-style]
-                   [(equal? transfer-kind 'move) (style-with-bold (style-fg row-style-base Color/LightCyan))]
-                   [(equal? transfer-kind 'copy) (style-with-bold (style-fg row-style-base Color/LightYellow))]
-                   [else row-style-base])])
-             (if cursor? (style-with-reversed base) base)))
-         (define text (tree-truncate (TreeEntry-display entry) content-width))
-         (when (or cursor? marked? match?)
-           (frame-set-string! frame content-x row blank-line row-style*))
-         (frame-set-string! frame content-x row text row-style*)
-         (loop (cdr rest) (+ index 1)))))
+	(unless (null? rest)
+          (define entry (car rest))
+          (define row (+ content-start-y index))
+          (define cursor? (= index cursor-index))
+          (define marked? (member (TreeEntry-path entry) (unbox (FileTreeState-selected-paths state))))
+          (define match? (tree-search-match-path? state (TreeEntry-path entry)))
+          (define transfer-kind
+            (if (member (TreeEntry-path entry) (unbox (FileTreeState-transfer-paths state)))
+		(unbox (FileTreeState-transfer-kind state))
+		#f))
+          (define row-style-base (if marked? selected-style row-style))
+          (define row-style*
+            (let ([base
+                   (cond
+                    [(and match? (not (or cursor? marked?))) match-style]
+                    [(equal? transfer-kind 'move) (style-with-bold (style-fg row-style-base Color/LightCyan))]
+                    [(equal? transfer-kind 'copy) (style-with-bold (style-fg row-style-base Color/LightYellow))]
+                    [else row-style-base])])
+              (if cursor? (style-with-reversed base) base)))
+          (define text (tree-truncate (TreeEntry-display entry) content-width))
+          (when (or cursor? marked? match?)
+            (frame-set-string! frame content-x row blank-line row-style*))
+          (frame-set-string! frame content-x row text row-style*)
+          (loop (cdr rest) (+ index 1)))))
 
   (tree-search-render-overlay! state frame content-x content-y content-width row-style tree-style)
 
@@ -422,38 +422,38 @@
      (lambda ()
        (define diagnostic
          (with-handler (lambda (err) (to-string err))
-           (define destination-real (canonicalize-path destination))
-           (unless (is-dir? destination-real) (error "Invalid paste destination"))
-           (define sources-normalized
-             (map (lambda (source)
-                    (string-append (trim-end-matches (canonicalize-path (path-parent source)) "/")
-                                   "/" (file-name source)))
-                  sources))
-           (define sources-real (map canonicalize-path sources-normalized))
-           (define protected-sources (append sources-normalized sources-real))
-           (define targets
-             (map (lambda (source)
-                    (string-append (trim-end-matches destination-real "/") "/" (file-name source)))
-                  sources))
-           (for-each
-            (lambda (source)
-              (when (and (is-dir? source) (path-descendant-or-same? destination-real source))
-                (error (string-append "Cannot paste a directory into itself: " source))))
-            sources-real)
-           (for-each
-            (lambda (target)
-              (when (findf (lambda (source) (path-descendant-or-same? source target))
-                           protected-sources)
-                (error (string-append "Cannot replace a transfer source: " target))))
-            targets)
-           (let loop ([sources sources-normalized] [targets targets])
-             (unless (null? sources)
-               (tree-run-command! "rm" (list "-rf" "--" (car targets)))
-               (tree-run-command! (if (equal? transfer-kind 'move) "mv" "cp")
-                                  (list (if (equal? transfer-kind 'move) "-T" "-aT")
-                                        "--" (car sources) (car targets)))
-               (loop (cdr sources) (cdr targets))))
-           ""))
+		       (define destination-real (canonicalize-path destination))
+		       (unless (is-dir? destination-real) (error "Invalid paste destination"))
+		       (define sources-normalized
+			 (map (lambda (source)
+				(string-append (trim-end-matches (canonicalize-path (path-parent source)) "/")
+					       "/" (file-name source)))
+			      sources))
+		       (define sources-real (map canonicalize-path sources-normalized))
+		       (define protected-sources (append sources-normalized sources-real))
+		       (define targets
+			 (map (lambda (source)
+				(string-append (trim-end-matches destination-real "/") "/" (file-name source)))
+			      sources))
+		       (for-each
+			(lambda (source)
+			  (when (and (is-dir? source) (path-descendant-or-same? destination-real source))
+			    (error (string-append "Cannot paste a directory into itself: " source))))
+			sources-real)
+		       (for-each
+			(lambda (target)
+			  (when (findf (lambda (source) (path-descendant-or-same? source target))
+				       protected-sources)
+			    (error (string-append "Cannot replace a transfer source: " target))))
+			targets)
+		       (let loop ([sources sources-normalized] [targets targets])
+			 (unless (null? sources)
+			   (tree-run-command! "rm" (list "-rf" "--" (car targets)))
+			   (tree-run-command! (if (equal? transfer-kind 'move) "mv" "cp")
+					      (list (if (equal? transfer-kind 'move) "-T" "-aT")
+						    "--" (car sources) (car targets)))
+			   (loop (cdr sources) (cdr targets))))
+		       ""))
        (hx.with-context
         (lambda ()
           (set-box! (FileTreeState-directories state)

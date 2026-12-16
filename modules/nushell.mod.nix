@@ -1,11 +1,12 @@
-{
-  homeModules.nushell = {
-    config,
-    pkgs,
-    ...
-  }: let
-    nufmtConfig = "${config.path.config}/nufmt/nufmt.nuon";
-    nufmt = pkgs.symlinkJoin {
+{self, ...}: {
+  perSystem = {pkgs, ...}: let
+    nufmtConfig = pkgs.writeText "nufmt.nuon" ''
+      {
+        indent: 2
+      }
+    '';
+  in {
+    packages.nufmt = pkgs.symlinkJoin {
       name = "nufmt";
       paths = [pkgs.nufmt];
       buildInputs = [pkgs.makeWrapper];
@@ -13,18 +14,13 @@
         wrapProgram $out/bin/nufmt --add-flags "--config ${nufmtConfig}"
       '';
     };
-  in {
+  };
+
+  homeModules.nushell = {pkgs, ...}: {
     packages = [
       pkgs.nushell
-      nufmt
+      self.packages.${pkgs.stdenv.hostPlatform.system}.nufmt
     ];
-    file.config."nufmt/nufmt.nuon" = {
-      value = ''
-        {
-          indent: 2
-        }
-      '';
-    };
     helix.languages = [
       {
         name = "nu";

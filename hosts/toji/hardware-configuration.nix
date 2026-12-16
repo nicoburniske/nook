@@ -16,8 +16,7 @@
     initrd = {
       availableKernelModules = ["nvme" "xhci_pci" "ahci" "usbhid" "usb_storage" "sd_mod"];
       kernelModules = [];
-      luks.devices."luks-09d96497-3b92-48a5-a388-d6281959fa83".device =
-        "/dev/disk/by-uuid/09d96497-3b92-48a5-a388-d6281959fa83";
+      luks.devices."luks-09d96497-3b92-48a5-a388-d6281959fa83".device = "/dev/disk/by-uuid/09d96497-3b92-48a5-a388-d6281959fa83";
     };
     kernelModules = ["kvm-amd"];
     extraModulePackages = [];
