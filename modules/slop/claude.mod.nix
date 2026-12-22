@@ -6,16 +6,16 @@
         (_: prev: {
           claude-code = prev.claude-code.override {
             manifest = {
-              version = "2.1.327";
+              version = "2.1.356";
               platforms =
                 builtins.mapAttrs (_: checksum: {
                   binary = "claude.zst";
                   inherit checksum;
                 }) {
-                  darwin-arm64 = "bba95782cd2be6baa993d93fe35719eb7a168ce8cfb12b9967e84f2f31341abb";
-                  darwin-x64 = "61e0618f147caa94eebfc4b3a5011c95f8ed355fc387fc7597ca58958d942567";
-                  linux-arm64 = "2f2201df61973fc0637e5e50c0c81c75884bec3ca7eed856e3242ab4cfb22e17";
-                  linux-x64 = "a7ba3640f5c656d697b743c20bcfa4470e8b4e88aa352be82dafe3041d5f8961";
+                  darwin-arm64 = "bdcee01842e850a1acf925be3c528757ff201ee26e5d851c6c7ddaf51f6de6e7";
+                  darwin-x64 = "9d3eabe9be63c32f788094f21a97be854e79e25c1b89caa3255a794e1a3a5549";
+                  linux-arm64 = "efaaad804861f53dcf649b495eebfd00af446890d84d73c34cd7ef10e415d375";
+                  linux-x64 = "5639b2e67d1ff634097a6d600113d422f326afb2ee7d0a0b47f5b565d97aa4dd";
                 };
             };
           };
